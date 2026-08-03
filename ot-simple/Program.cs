@@ -26,10 +26,14 @@ builder.Services.AddOpenTelemetry()
       .ConfigureResource(resource => resource.AddService(serviceName))
       .WithTracing(tracing => tracing
           .AddAspNetCoreInstrumentation()
+          .AddHttpClientInstrumentation()
+
           .AddConsoleExporter()
           .AddOtlpExporter(OtlpExporter(apiKey, otlpEndpoint)))
       .WithMetrics(metrics => metrics
           .AddAspNetCoreInstrumentation()
+          .AddHttpClientInstrumentation()
+          .AddRuntimeInstrumentation()
           .AddConsoleExporter()
           .AddOtlpExporter(OtlpExporter(apiKey, otlpEndpoint)));
           
